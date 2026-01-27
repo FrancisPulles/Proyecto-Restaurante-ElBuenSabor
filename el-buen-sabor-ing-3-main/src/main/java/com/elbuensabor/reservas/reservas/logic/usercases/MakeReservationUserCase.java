@@ -21,14 +21,14 @@ public class MakeReservationUserCase {
     private UsersInterface usersInterface;
 
     public Result<ReservaEntityDB> execute(
-            String userId,
+            Integer userId,
             String fechaReservaString,
             int numeroComensales) {
 
         Result<ReservaEntityDB> result = null;
 
         try {
-            var userResult = usersInterface.GetInfoUsuario(Integer.parseInt(userId));
+            var userResult = usersInterface.GetInfoUsuario(userId);
 
             Date fechaReserva = Date.valueOf(fechaReservaString);
             var reservaBuilder = ReservaEntityDB.builder()

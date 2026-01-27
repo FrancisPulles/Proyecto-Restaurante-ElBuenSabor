@@ -37,11 +37,11 @@ public class ReservationService {
     // Crear reservas
     @GetMapping("/make-reservation")
     public ResultAPI makeReservation(
-            @RequestParam("name") String userName,
+            @RequestParam("userId") Integer userId,
             @RequestParam("date") String fechaReservaString,
             @RequestParam("people") int numeroComensales) {
 
-        var reserva = userCase.execute(userName, fechaReservaString, numeroComensales);
+        var reserva = userCase.execute(userId, fechaReservaString, numeroComensales);
 
         return reserva.fold(
                 val -> new ResultAPI(val.getReservaId().toString()),
